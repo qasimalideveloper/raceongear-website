@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us, RACEON | Custom Racing Suits For Riders</title>
+  <meta name="description" content="Learn about RACEON, we make custom motorcycle racing leather suits for everyday riders and professionals. Meet our team, discover our story and values.">
+
+  <!-- ══ SEO ══ -->
+  <meta name="keywords" content="custom motorcycle racing suit, leather racing suit, made to measure motorcycle suit, 1-piece racing suit, 2-piece racing suit, kangaroo leather suit, CE Level 2 armor, track day suit, RaceOn, RaceOn Gear">
+  <meta name="author" content="RaceOn Gear">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#B3121B">
+  <link rel="canonical" href="https://raceongear.com/about.html">
+
+  <!-- ══ Open Graph / Facebook / WhatsApp ══ -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://raceongear.com/about.html">
+  <meta property="og:title" content="About Us, RACEON | Custom Racing Suits For Riders">
+  <meta property="og:description" content="Built by a rider, for riders. Precision manufacturing, CE-certified protection, and a bespoke fit engineered around you.">
+  <meta property="og:image" content="https://raceongear.com/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="RACEON">
+  <meta property="og:locale" content="en_US">
+
+  <!-- ══ Twitter / X ══ -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About Us, RACEON | Custom Racing Suits For Riders">
+  <meta name="twitter:description" content="Built by a rider, for riders. Precision manufacturing, CE-certified protection, and a bespoke fit engineered around you.">
+  <meta name="twitter:image" content="https://raceongear.com/assets/og-preview.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <!-- Shared CMS network layer. Must load before any other script:
+       it de-duplicates backend requests and holds the first paint until
+       managed copy is applied. -->
+  <script src="js/cms-store.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red:        #B3121B;
+      --red-dark:   #8B0000;
+      --ink:        #0d0d0d;
+      --ink-2:      #1a1a1a;
+      --off-white:  #FAFAFA;
+      --gray-soft:  #f5f4f0;
+      --gray-mid:   #888;
+      --border:     rgba(0,0,0,0.09);
+      --ease:       cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+
+
+    /* ══ HERO ══ */
+    .au-hero {
+      position: relative;
+      min-height: 72vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    .au-hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/about.png');
+      background-size: cover;
+      background-position: center 20%;
+      filter: brightness(0.35);
+      transform: scale(1.04);
+      transition: transform 8s var(--ease);
+    }
+
+    .au-hero.loaded .au-hero__bg { transform: scale(1); }
+
+    .au-hero__gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0,0,0,0.15) 40%,
+        rgba(0,0,0,0.75) 80%,
+        rgba(0,0,0,0.95) 100%
+      );
+    }
+
+    .au-hero__content {
+      position: relative;
+      z-index: 2;
+      /* Longhand, not `padding: 5rem 0`: the shorthand zeroed the left/right
+         padding that .container supplies, pinning the copy to the screen edge. */
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+      width: 100%;
+    }
+
+    .au-hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .au-hero__line {
+      width: 40px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .au-hero__kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .au-hero__title {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .au-hero__title span { color: var(--red); }
+
+    .au-hero__sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 560px;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .au-hero__scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      z-index: 3;
+    }
+
+    .au-hero__scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.15); }
+    }
+
+    /* ══ STAT STRIP ══ */
+    .au-stats {
+      background: var(--ink-2);
+      padding: 3rem 0;
+    }
+
+    .au-stats__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-left: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .au-stat {
+      padding: 1.5rem 2rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      text-align: center;
+    }
+
+    .au-stat__val {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .au-stat__val span { color: var(--red); }
+
+    .au-stat__label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.4rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ══ STORY SECTION ══ */
+    .au-story {
+      padding: 7rem 0;
+      background: #fff;
+    }
+
+    .au-story__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .au-section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .au-section-kicker::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .au-section-kicker span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .au-section-title {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.75rem;
+    }
+
+    .au-section-title em {
+      font-style: normal;
+      color: var(--red);
+    }
+
+    .au-body-text {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .au-story__img-wrap {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .au-story__img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -16px;
+      left: -16px;
+      right: 16px;
+      bottom: 16px;
+      border: 2px solid var(--red);
+      border-radius: 4px;
+      z-index: 0;
+      opacity: 0.3;
+    }
+
+    .au-story__img-wrap img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      border-radius: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ══ VALUES SECTION ══ */
+    .au-values {
+      padding: 7rem 0;
+      background: var(--gray-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .au-values::before {
+      content: 'RACEON';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18vw;
+      font-weight: 900;
+      color: rgba(0,0,0,0.03);
+      letter-spacing: -0.05em;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .au-values__header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 4.5rem;
+    }
+
+    .au-values__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .au-value-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2.25rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+
+    .au-value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.09);
+    }
+
+    .au-value-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red-dark), var(--red));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .au-value-card:hover::after { transform: scaleX(1); }
+
+    .au-value-card__icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #fff5f5;
+      border: 1.5px solid rgba(179,18,27,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.4rem;
+    }
+
+    .au-value-card__title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .au-value-card__desc {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.75;
+    }
+
+    /* ══ TEAM SECTION ══ */
+    .au-team {
+      padding: 7rem 0;
+      background: #fff;
+    }
+
+    .au-team__header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 4rem;
+    }
+
+    .au-team__photo-wrap {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.12);
+      margin-bottom: 3.5rem;
+    }
+
+    .au-team__photo-wrap img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .au-team__photo-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+      padding: 2.5rem 2.5rem 2rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .au-team__photo-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .au-team__photo-sub {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 0.2rem;
+    }
+
+    .au-team__pill {
+      background: var(--red);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.45rem 1rem;
+      border-radius: 99px;
+    }
+
+    .au-team__points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .au-team__point {
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--gray-soft);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .au-team__point:hover {
+      border-color: rgba(179,18,27,0.25);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+
+    .au-team__point-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .au-team__point-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .au-team__point-text {
+      font-size: 0.82rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ══ FOUNDER'S VISION ══ */
+    .au-founder {
+      padding: 7rem 0;
+      background: var(--gray-soft);
+    }
+
+    .au-founder__grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .au-founder__img-wrap {
+      position: relative;
+      max-width: 420px;
+      aspect-ratio: 3 / 4;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .au-founder__img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      left: 16px;
+      bottom: 16px;
+      border: 2px solid var(--red);
+      border-radius: 4px;
+      z-index: 0;
+      opacity: 0.3;
+    }
+
+    .au-founder__img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      position: relative;
+      z-index: 1;
+      border-radius: 4px;
+    }
+
+    .au-founder__signature {
+      margin-top: 1.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    @media (max-width: 900px) {
+      .au-founder__grid { grid-template-columns: 1fr; gap: 3rem; }
+      .au-founder__img-wrap { max-width: 320px; }
+    }
+
+    /* ══ CERTIFICATIONS ══ */
+    .au-certs {
+      background: var(--ink);
+      padding: 5rem 0;
+    }
+
+    .au-certs__header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .au-certs__title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .au-certs__sub {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .au-certs__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .au-cert-item {
+      background: rgba(255,255,255,0.02);
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      transition: background 0.25s ease;
+    }
+
+    .au-cert-item:hover { background: rgba(179,18,27,0.08); }
+
+    .au-cert-item__icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .au-cert-item__name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .au-cert-item__desc {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.55;
+    }
+
+    /* ══ CTA BAND ══ */
+    .au-cta {
+      background: var(--red);
+      padding: 5.5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .au-cta::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .au-cta::after {
+      content: '';
+      position: absolute;
+      bottom: -40%;
+      left: -5%;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.1);
+    }
+
+    .au-cta__inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .au-cta__title {
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .au-cta__sub {
+      color: rgba(255,255,255,0.72);
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .au-cta__btns {
+      display: flex;
+      gap: 1rem;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .au-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .au-btn--white {
+      background: #fff;
+      color: var(--red);
+      border: 2px solid #fff;
+    }
+
+    .au-btn--white:hover {
+      background: transparent;
+      color: #fff;
+    }
+
+    .au-btn--outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .au-btn--outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: #fff;
+    }
+
+    /* ══ BACK NAV ══ */
+    .au-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .au-nav.scrolled {
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+    }
+
+    .au-nav__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .au-nav__logo { height: 36px; width: auto; }
+
+    .au-nav__name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: #fff;
+    }
+
+    .au-nav__name span { color: var(--red); }
+
+    .au-nav__back {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .au-nav__back:hover { color: #fff; }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 900px) {
+      .au-story__grid { grid-template-columns: 1fr; gap: 3rem; }
+      .au-values__grid { grid-template-columns: 1fr 1fr; }
+      .au-team__points { grid-template-columns: 1fr 1fr; }
+      .au-certs__grid { grid-template-columns: repeat(2, 1fr); }
+      .au-stats__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 580px) {
+      .au-values__grid { grid-template-columns: 1fr; }
+      .au-team__points { grid-template-columns: 1fr; }
+      .au-certs__grid { grid-template-columns: 1fr 1fr; }
+      .au-stats__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── Mobile refinements ────────────────────────────── */
+    @media (max-width: 900px) {
+      .au-hero { min-height: 60vh; }
+      .au-hero__content { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+      .au-hero__title { font-size: clamp(2.2rem, 9vw, 3.4rem); }
+      .au-hero__sub { font-size: 0.98rem; }
+      .au-hero__scroll { display: none; }
+
+      .au-story { padding: 4.5rem 0; }
+      .au-story__img-wrap img { height: 380px; }
+      .au-story__img-wrap::before { top: -10px; left: -10px; right: 10px; bottom: 10px; }
+
+      .au-values, .au-team, .au-founder { padding: 4.5rem 0; }
+      .au-values::before { font-size: 26vw; }
+
+      .au-founder__grid { gap: 2.5rem; }
+      .au-founder__img-wrap { max-width: 340px; margin: 0 auto; }
+      .au-founder__img-wrap::before { top: -10px; right: -10px; left: 10px; bottom: 10px; }
+    }
+
+    @media (max-width: 580px) {
+      /* Hero copy sat flush against the left edge with no gutter; give it even
+         padding and centre it so it reads as a deliberate mobile layout. */
+      .au-hero__content {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        text-align: center;
+      }
+      .au-hero__eyebrow { justify-content: center; }
+      .au-hero__sub { margin-left: auto; margin-right: auto; }
+
+      .au-hero { min-height: 54vh; }
+      .au-hero__title { font-size: clamp(1.9rem, 10vw, 2.6rem); }
+      .au-hero__kicker { font-size: 0.68rem; letter-spacing: 0.14em; }
+
+      .au-section-title { font-size: clamp(1.55rem, 7vw, 2rem); }
+      .au-body-text { font-size: 0.94rem; line-height: 1.7; }
+
+      .au-story { padding: 3.5rem 0; }
+      .au-story__grid { gap: 2.25rem; }
+      .au-story__img-wrap img { height: 300px; }
+
+      .au-values, .au-team, .au-founder, .au-certs { padding: 3.5rem 0; }
+      .au-values__header, .au-team__header, .au-certs__header { margin-bottom: 2.5rem; }
+
+      .au-stats { padding: 2rem 0; }
+      .au-stat { padding: 1rem 0.75rem; }
+      .au-stat__val { font-size: 1.7rem; }
+      .au-stat__label { font-size: 0.68rem; }
+
+      .au-founder__img-wrap { max-width: 100%; }
+      .au-founder__signature { margin-top: 1.25rem; }
+
+      .au-cta { padding: 3.5rem 0; }
+      .au-cta__title { font-size: clamp(1.6rem, 7.5vw, 2.2rem); }
+      .au-cta__btns { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+      .au-cta__btn { width: 100%; text-align: center; min-height: 46px;
+                     display: inline-flex; align-items: center; justify-content: center; }
+    }
+
+    @media (max-width: 400px) {
+      .au-certs__grid { grid-template-columns: 1fr; }
+      .au-stats__grid { grid-template-columns: 1fr; }
+      .au-story__img-wrap img { height: 240px; }
+    }
+
+    /* ══ FADE-IN ANIMATIONS ══ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+    .fade-up.delay-4 { transition-delay: 0.4s; }
+    .fade-up.delay-5 { transition-delay: 0.5s; }
+  </style>
+</head>
+<body>
+
+  <!-- ════ PREMIUM CUSTOM CURSOR ════ -->
+  <img src="assets/logo_with_not_background.png" alt="" class="cursor__logo" id="cursorLogo" aria-hidden="true">
+  <div class="cursor__dot" id="cursorDot"></div>
+
+  <!-- ════════════════════════════════════════
+       HEADER
+       ════════════════════════════════════════ -->
+  <header class="header" id="header">
+    <div class="container header__container">
+      <a href="index.html" class="header__brand" aria-label="RaceOn Homepage">
+        <img src="assets/logo_with_not_background.png" alt="RaceOn" class="header__logo">
+        <span class="header__title">RACE<span class="header__title-accent">ON</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="header__nav-list">
+          <li><a href="products.html" class="header__nav-link">Products</a></li>
+          <li><a href="body_measurement/body_measurement.html" class="header__nav-link">Body Measurement</a></li>
+          <li><a href="index.html#customizer"   class="header__nav-link">Custom Design</a></li>
+          <li><a href="about.html"        class="header__nav-link active">About Us</a></li>
+          <li><a href="contact.html" class="header__nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://wa.me/923398011139?text=Hi%20RaceOn%2C%20I%27m%20interested%20in%20a%20custom%20suit%20inquiry." class="header__cta" target="_blank" rel="noopener noreferrer">Contact Us</a>
+
+      <button class="header__mobile-toggle" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ════ HERO ════ -->
+  <section class="au-hero" id="auHero">
+    <div class="au-hero__bg" id="auHeroBg" data-cms-key="au_hero_img" data-cms-type="image"></div>
+    <div class="au-hero__gradient"></div>
+
+    <div class="container au-hero__content">
+      <div class="au-hero__eyebrow">
+        <div class="au-hero__line"></div>
+        <span class="au-hero__kicker" data-cms-key="au_hero_kicker">Our Story</span>
+      </div>
+      <h1 class="au-hero__title" data-cms-key="au_hero_title">
+        Built to perform.<br>
+        Made to <span>last.</span>
+      </h1>
+      <p class="au-hero__sub" data-cms-key="au_hero_sub">
+        RACEON is more than a manufacturer, we are the engineering partner for every rider who demands professional-grade protection and a bespoke, custom fit on the circuit.
+      </p>
+    </div>
+
+    <div class="au-hero__scroll">
+      <div class="au-hero__scroll-line"></div>
+      <span data-cms-key="au_hero_scroll">Scroll</span>
+    </div>
+  </section>
+
+
+
+  <!-- ════ STORY ════ -->
+  <section class="au-story">
+    <div class="container">
+      <div class="au-story__grid">
+
+        <div>
+          <div class="au-section-kicker fade-up"><span data-cms-key="au_story_kicker">Who We Are</span></div>
+          <h2 class="au-section-title fade-up delay-1" data-cms-key="au_story_title">
+            Precision manufacturing<br>
+            for <em>serious</em> riders.
+          </h2>
+          <p class="au-body-text fade-up delay-2" data-cms-key="au_story_p1">
+            RACEON was founded with a singular mission: to build motorcycle racing leather suits that perform exactly where it counts, on the circuit, at speed, under pressure. We don't make fashion. We manufacture protection.
+          </p>
+          <p class="au-body-text fade-up delay-2" data-cms-key="au_story_p2">
+            As a dedicated manufacturer for individual riders, every suit we produce is custom-made to a 36-point body measurement system, ensuring a fit engineered for your exact racing posture, not a generic size chart. Our mission is to bring professional, factory-level gear directly to you.
+          </p>
+          <p class="au-body-text fade-up delay-3" data-cms-key="au_story_p3">
+            From raw leather selection to the final quality sign-off, every step in our production process follows strict standards. No compromises. No shortcuts. Every seam is triple-stitched. Every protector is CE certified. Every suit is built to save lives.
+          </p>
+        </div>
+
+        <div class="au-story__img-wrap fade-up delay-2">
+          <img src="assets/about.png" alt="The RACEON Team" data-cms-key="au_story_img" data-cms-type="image">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ VALUES ════ -->
+  <section class="au-values">
+    <div class="container">
+      <div class="au-values__header">
+        <div class="au-section-kicker fade-up" style="justify-content:center;"><span data-cms-key="au_values_kicker">Our Core Values</span></div>
+        <h2 class="au-section-title fade-up delay-1" style="text-align:center;" data-cms-key="au_values_title">
+          What drives<br><em>everything</em> we do.
+        </h2>
+      </div>
+
+      <div class="au-values__grid">
+        <div class="au-value-card fade-up">
+          <div class="au-value-card__icon" data-cms-key="au_val1_icon">🎯</div>
+          <h3 class="au-value-card__title" data-cms-key="au_val1_title">Precision First</h3>
+          <p class="au-value-card__desc" data-cms-key="au_val1_desc">Every measurement matters. Our 36-point body scan system produces suits that lock the rider into the exact racing posture, aerodynamic, natural, and unrestricted at full lean angle.</p>
+        </div>
+
+        <div class="au-value-card fade-up delay-1">
+          <div class="au-value-card__icon" data-cms-key="au_val2_icon">🛡️</div>
+          <h3 class="au-value-card__title" data-cms-key="au_val2_title">Safety Without Compromise</h3>
+          <p class="au-value-card__desc" data-cms-key="au_val2_desc">CE EN 17092 and EN 1621-1 Level 2 Betac® certified armor at every critical impact zone. Tech-Air® airbag compatibility built in, not added as an afterthought. We engineer protection, then we engineer comfort.</p>
+        </div>
+
+        <div class="au-value-card fade-up delay-2">
+          <div class="au-value-card__icon" data-cms-key="au_val3_icon">🧵</div>
+          <h3 class="au-value-card__title" data-cms-key="au_val3_title">Craft Over Volume</h3>
+          <p class="au-value-card__desc" data-cms-key="au_val3_desc">We are not a mass-production factory. Every RACEON suit is hand-cut, triple-stitched, and individually inspected. We prioritise quality of output over quantity of orders, always.</p>
+        </div>
+
+        <div class="au-value-card fade-up delay-1">
+          <div class="au-value-card__icon" data-cms-key="au_val4_icon">🌍</div>
+          <h3 class="au-value-card__title" data-cms-key="au_val4_title">Direct to Rider</h3>
+          <p class="au-value-card__desc" data-cms-key="au_val4_desc">We serve everyday riders, track day enthusiasts, and club racers worldwide. By cutting out the middleman, we bring bespoke, factory-level custom suits directly to your doorstep.</p>
+        </div>
+
+        <div class="au-value-card fade-up delay-2">
+          <div class="au-value-card__icon" data-cms-key="au_val5_icon">🦅</div>
+          <h3 class="au-value-card__title" data-cms-key="au_val5_title">Premium Materials Only</h3>
+          <p class="au-value-card__desc" data-cms-key="au_val5_desc">1.3mm full-grain Monaco bovine leather paired with Australian kangaroo hide in high-flex zones. Schoeller® Keprotec Kevlar stretch panels. YKK zippers. We source the best so you receive the best.</p>
+        </div>
+
+        <div class="au-value-card fade-up delay-3">
+          <div class="au-value-card__icon" data-cms-key="au_val6_icon">⚡</div>
+          <h3 class="au-value-card__title" data-cms-key="au_val6_title">Fast & Seamless</h3>
+          <p class="au-value-card__desc" data-cms-key="au_val6_desc">Rapid sample production, tight lead times, and a streamlined ordering process. Whether you need a single bespoke suit for the upcoming season or matching gear for you and a friend, we deliver without cutting corners.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ TEAM ════ -->
+  <section class="au-team">
+    <div class="container">
+
+      <div class="au-team__header">
+        <div class="au-section-kicker fade-up" style="justify-content:center;"><span data-cms-key="au_team_kicker">The People</span></div>
+        <h2 class="au-section-title fade-up delay-1" style="text-align:center;" data-cms-key="au_team_title">
+          The team behind<br>every <em>suit.</em>
+        </h2>
+        <p class="au-body-text fade-up delay-2" style="text-align:center; max-width:500px; margin:0 auto;" data-cms-key="au_team_sub">
+          Designers, engineers, leather specialists and quality inspectors united by one obsession: building the most precise racing suit in the world.
+        </p>
+      </div>
+
+      <div class="au-team__photo-wrap fade-up">
+        <img src="assets/about.png" alt="RACEON Team, Full Squad" data-cms-key="au_team_img" data-cms-type="image">
+        <div class="au-team__photo-overlay">
+          <div>
+            <div class="au-team__photo-title" data-cms-key="au_team_photo_title">The RACEON Squad</div>
+            <div class="au-team__photo-sub" data-cms-key="au_team_photo_sub">Designers · Engineers · Leather Specialists · QC Team</div>
+          </div>
+          <div class="au-team__pill" data-cms-key="au_team_pill">Est. 2020</div>
+        </div>
+      </div>
+
+      <div class="au-team__points">
+        <div class="au-team__point fade-up">
+          <div class="au-team__point-icon" data-cms-key="au_pt1_icon">✂️</div>
+          <div>
+            <div class="au-team__point-title" data-cms-key="au_pt1_title">Master Cutters</div>
+            <div class="au-team__point-text" data-cms-key="au_pt1_text">Hand-cut leather panels with zero tolerance deviation, every piece cut to the exact pattern spec of the individual rider's measurement profile.</div>
+          </div>
+        </div>
+
+        <div class="au-team__point fade-up delay-1">
+          <div class="au-team__point-icon" data-cms-key="au_pt2_icon">🧵</div>
+          <div>
+            <div class="au-team__point-title" data-cms-key="au_pt2_title">Stitching Specialists</div>
+            <div class="au-team__point-text" data-cms-key="au_pt2_text">Triple safety-seam stitching on every high-stress joint. Our stitching team operates to circuit-specification tolerances, because a seam failure at 200km/h is not acceptable.</div>
+          </div>
+        </div>
+
+        <div class="au-team__point fade-up delay-2">
+          <div class="au-team__point-icon" data-cms-key="au_pt3_icon">🔬</div>
+          <div>
+            <div class="au-team__point-title" data-cms-key="au_pt3_title">QC Inspectors</div>
+            <div class="au-team__point-text" data-cms-key="au_pt3_text">Every finished suit goes through a multi-stage quality control process before shipping. Armor placement, zipper operation, seam integrity and fit accuracy are all verified to spec.</div>
+          </div>
+        </div>
+
+        <div class="au-team__point fade-up delay-1">
+          <div class="au-team__point-icon" data-cms-key="au_pt4_icon">📐</div>
+          <div>
+            <div class="au-team__point-title" data-cms-key="au_pt4_title">Pattern Engineers</div>
+            <div class="au-team__point-text" data-cms-key="au_pt4_text">Our in-house pattern engineers translate 36-point body measurements into precision-cut templates that form the structural foundation of every made-to-measure suit.</div>
+          </div>
+        </div>
+
+        <div class="au-team__point fade-up delay-2">
+          <div class="au-team__point-icon" data-cms-key="au_pt5_icon">🎨</div>
+          <div>
+            <div class="au-team__point-title" data-cms-key="au_pt5_title">Custom Design Team</div>
+            <div class="au-team__point-text" data-cms-key="au_pt5_text">From Pantone colour matching to sponsor patch placement and embroidery, our design specialists bring your branding to life on full-grain leather, precisely where you need it.</div>
+          </div>
+        </div>
+
+        <div class="au-team__point fade-up delay-3">
+          <div class="au-team__point-icon" data-cms-key="au_pt6_icon">📦</div>
+          <div>
+            <div class="au-team__point-title" data-cms-key="au_pt6_title">Logistics & Delivery</div>
+            <div class="au-team__point-text" data-cms-key="au_pt6_text">Worldwide export via DHL and FedEx Express. Our dedicated support team handles every custom order from confirmation through to doorstep delivery, anywhere in the world.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════ FOUNDER'S VISION ════ -->
+  <section class="au-founder">
+    <div class="container">
+      <div class="au-founder__grid">
+
+        <div class="au-founder__img-wrap fade-up">
+          <img src="assets/about.png" alt="RACEON Founder" data-cms-key="founder_img" data-cms-type="image">
+        </div>
+
+        <div>
+          <div class="au-section-kicker fade-up"><span data-cms-key="founder_kicker">Founder's Vision</span></div>
+          <h2 class="au-section-title fade-up delay-1" data-cms-key="founder_title">
+            Built by a rider, <em>for</em> riders.
+          </h2>
+          <p class="au-body-text fade-up delay-2" data-cms-key="founder_p1">
+            RACEON didn't start in a boardroom, it started with a rider who couldn't find a suit that actually fit. Off-the-rack sizing, dealer markups, and shops that treated a custom order like an afterthought. That frustration is the entire reason RACEON exists.
+          </p>
+          <p class="au-body-text fade-up delay-3" data-cms-key="founder_p2">
+            We build directly for you, the individual rider, not for showrooms or wholesale accounts. Every suit on this site can be yours: measured to your body, built to your spec, and shipped straight to your door. No dealer in between, no compromise on the way.
+          </p>
+          <p class="au-founder__signature fade-up delay-3" data-cms-key="founder_signature">Founder, RACEON</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ CERTIFICATIONS ════ -->
+  <section class="au-certs">
+    <div class="container">
+      <div class="au-certs__header">
+        <h2 class="au-certs__title fade-up" data-cms-key="au_certs_title">Certified. Tested. Race-Ready.</h2>
+        <p class="au-certs__sub fade-up delay-1" data-cms-key="au_certs_sub">Every RACEON suit meets or exceeds the most demanding international safety standards in motorcycle racing.</p>
+      </div>
+      <div class="au-certs__grid">
+        <div class="au-cert-item fade-up">
+          <div class="au-cert-item__icon" data-cms-key="au_cert1_icon">🏆</div>
+          <div class="au-cert-item__name" data-cms-key="au_cert1_name">CE EN 17092</div>
+          <div class="au-cert-item__desc" data-cms-key="au_cert1_desc">Full garment CE certification to the European standard for motorcycle protective clothing.</div>
+        </div>
+        <div class="au-cert-item fade-up delay-1">
+          <div class="au-cert-item__icon" data-cms-key="au_cert2_icon">🛡️</div>
+          <div class="au-cert-item__name" data-cms-key="au_cert2_name">EN 1621-1 Level 2</div>
+          <div class="au-cert-item__desc" data-cms-key="au_cert2_desc">Betac® certified armor at the shoulder, elbow, hip and knee, tested to the highest protection level.</div>
+        </div>
+        <div class="au-cert-item fade-up delay-2">
+          <div class="au-cert-item__icon" data-cms-key="au_cert3_icon">💨</div>
+          <div class="au-cert-item__name" data-cms-key="au_cert3_name">Tech-Air® Ready</div>
+          <div class="au-cert-item__desc" data-cms-key="au_cert3_desc">Precision accordion expansion zones engineered for Alpinestars Tech-Air 5 & 10 autonomous airbag systems.</div>
+        </div>
+        <div class="au-cert-item fade-up delay-3">
+          <div class="au-cert-item__icon" data-cms-key="au_cert4_icon">🌐</div>
+          <div class="au-cert-item__name" data-cms-key="au_cert4_name">Global Shipping</div>
+          <div class="au-cert-item__desc" data-cms-key="au_cert4_desc">Worldwide shipping via DHL & FedEx Express directly to individual riders. CE documentation provided for peace of mind.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ CTA BAND ════ -->
+  <section class="au-cta">
+    <div class="container">
+      <div class="au-cta__inner">
+        <div>
+          <h2 class="au-cta__title" data-cms-key="au_cta_title">Ready to build<br>your dream suit?</h2>
+          <p class="au-cta__sub" data-cms-key="au_cta_sub">Let's talk about your design, your measurements, and your riding goals.</p>
+        </div>
+        <div class="au-cta__btns">
+          <a href="https://wa.me/923398011139?text=Hi%20RaceOn%2C%20I%27m%20interested%20in%20a%20custom%20suit%20inquiry." class="au-btn au-btn--white" target="_blank" rel="noopener noreferrer" data-cms-key="au_cta_btn1">Contact Us</a>
+          <a href="products.html" class="au-btn au-btn--outline" data-cms-key="au_cta_btn2">View Products</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <div class="footer__brand-title"><span style="color:#FAFAFA;">RACE</span><span style="color:var(--red-oxblood);">ON</span></div>
+          <p class="footer__brand-desc" data-cms-key="footer_brand_desc">Custom-made motorcycle racing leather suits for riders who want a perfect fit. CE-certified protection, shipped worldwide.</p>
+        </div>
+        <div>
+          <div class="footer__col-title" data-cms-key="footer_nav_title">Navigation</div>
+          <ul class="footer__links">
+            <li><a href="index.html#about"        class="footer__link" data-cms-key="footer_nav_link_1">About RaceOn</a></li>
+            <li><a href="index.html#capabilities" class="footer__link" data-cms-key="footer_nav_link_2">Capabilities</a></li>
+            <li><a href="index.html#customizer"   class="footer__link" data-cms-key="footer_nav_link_3">Suit Configurator (Coming Soon)</a></li>
+            <li><a href="index.html#faq"          class="footer__link" data-cms-key="footer_nav_link_4">FAQ</a></li>
+            <li><a href="https://wa.me/923398011139?text=Hi%20RaceOn%2C%20I%27m%20interested%20in%20a%20custom%20suit%20inquiry." class="footer__link" data-cms-key="footer_nav_link_5" target="_blank" rel="noopener noreferrer">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title" data-cms-key="footer_eng_title">Craftsmanship</div>
+          <ul class="footer__links">
+            <li><a href="index.html#capabilities" class="footer__link" data-cms-key="footer_eng_link_1">Monaco Bovine Leather</a></li>
+            <li><a href="index.html#capabilities" class="footer__link" data-cms-key="footer_eng_link_2">CE Level 2 Armor</a></li>
+            <li><a href="index.html#capabilities" class="footer__link" data-cms-key="footer_eng_link_3">Airbag Compatibility</a></li>
+            <li><a href="products.html?category=custom" class="footer__link" data-cms-key="footer_eng_link_4">Custom Color &amp; Print</a></li>
+            <li><a href="index.html#capabilities" class="footer__link" data-cms-key="footer_eng_link_5">Worldwide Shipping</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title" data-cms-key="footer_contact_title">Contact</div>
+          <a href="mailto:raceongear@gmail.com" class="footer__contact-val footer__link"><svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m2.5 7.5 8.4 5.2a2 2 0 0 0 2.2 0l8.4-5.2"/></svg><span data-cms-key="contact_email">raceongear@gmail.com</span></a>
+          <a href="tel:+923398011139" class="footer__contact-val footer__link"><svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-cms-key="contact_phone">+92 339 8011139</span></a>
+          <a href="https://wa.me/923398011139?text=Hi%20RaceOn%2C%20I%27m%20interested%20in%20a%20custom%20suit%20inquiry." class="footer__contact-val footer__link" target="_blank" rel="noopener noreferrer"><svg class="footer__contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.25 8.24z"/><path d="M16.9 14.24c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.18-1.34-.8-.72-1.35-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.44-.46-.61-.47h-.52c-.18 0-.48.07-.72.34-.25.27-.95.93-.95 2.26s.97 2.62 1.11 2.8c.14.18 1.91 2.92 4.63 4.09.65.28 1.15.45 1.54.58.65.2 1.24.18 1.7.11.52-.08 1.6-.65 1.83-1.29.23-.63.23-1.17.16-1.29-.07-.11-.25-.18-.52-.32z"/></svg><span data-cms-key="contact_phone">+92 339 8011139</span></a>
+          <a href="https://www.instagram.com/raceongear/" class="footer__contact-val footer__link" target="_blank" rel="noopener noreferrer"><svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg><span data-cms-key="contact_ig_handle">@raceongear</span></a>
+          <div style="margin-top:1.5rem;">
+            <a href="https://wa.me/923398011139?text=Hi%20RaceOn%2C%20I%27m%20interested%20in%20a%20custom%20suit%20inquiry." class="btn btn--red" style="font-size:0.82rem; padding:0.6rem 1.25rem;" data-cms-key="footer_contact_btn" target="_blank" rel="noopener noreferrer">
+              Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__copy" data-cms-key="footer_copy_1">&copy; 2026 RaceOn Gear. All rights reserved.</div>
+        <div class="footer__copy" data-cms-key="footer_copy_2">Custom Motorcycle Racing Suits, CE Certified, Shipped Worldwide</div>
+      </div>
+
+      <div class="footer__credit">
+        Made by <a href="https://qasimalideveloperportfolio.netlify.app" target="_blank" rel="noopener noreferrer">Qasim Ali</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════ FLOATING WHATSAPP BUTTON ════ -->
+  <a href="https://wa.me/923398011139?text=Hi%20RaceOn%2C%20I%27m%20interested%20in%20a%20custom%20suit%20inquiry."
+     class="whatsapp-fab"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Contact RaceOn on WhatsApp"
+     title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="whatsapp-fab__label" data-cms-key="whatsapp_label">WhatsApp Us</span>
+  </a>
+
+  <script src="js/main.js"></script>
+  <script src="js/cms-client.js"></script>
+
+  <script>
+    /* ── Hero BG load animation ── */
+    window.addEventListener('load', () => {
+      document.getElementById('auHero').classList.add('loaded');
+    });
+
+    /* ── Intersection Observer: fade-up ── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

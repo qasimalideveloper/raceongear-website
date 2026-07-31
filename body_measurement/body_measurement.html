@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Inter: referenced by --font-body. Without this the page silently
+       falls back to system-ui and looks different from the rest of the site. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>36-Point Body Measurement Form, RaceOn</title>
+<meta name="description" content="Submit your 36-point body measurements for a custom RaceOn made-to-measure motorcycle racing suit. Upload your suit reference images and download a professional PDF specification sheet.">
+
+  <!-- ══ SEO ══ -->
+  <meta name="keywords" content="custom motorcycle racing suit, leather racing suit, made to measure motorcycle suit, 1-piece racing suit, 2-piece racing suit, kangaroo leather suit, CE Level 2 armor, track day suit, RaceOn, RaceOn Gear">
+  <meta name="author" content="RaceOn Gear">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#B3121B">
+  <link rel="canonical" href="https://raceongear.com/body_measurement/body_measurement.html">
+
+  <!-- ══ Open Graph / Facebook / WhatsApp ══ -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://raceongear.com/body_measurement/body_measurement.html">
+  <meta property="og:title" content="36-Point Body Measurement Form, RaceOn">
+  <meta property="og:description" content="Send us your 36-point measurements and we'll build a racing suit engineered to your exact riding posture.">
+  <meta property="og:image" content="https://raceongear.com/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="RACEON">
+  <meta property="og:locale" content="en_US">
+
+  <!-- ══ Twitter / X ══ -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="36-Point Body Measurement Form, RaceOn">
+  <meta name="twitter:description" content="Send us your 36-point measurements and we'll build a racing suit engineered to your exact riding posture.">
+  <meta name="twitter:image" content="https://raceongear.com/assets/og-preview.jpg">
+<link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48x48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+  /* ============================================================
+     ROXTER AIR-BAG MEASUREMENT FORM
+     Simple, single-file HTML/CSS/JS, easy to edit.
+     - Colors, spacing, and copy are all controlled by the
+       CSS variables + the MEASUREMENTS array near the bottom.
+     - To add/remove/edit a measurement field, edit the
+       MEASUREMENTS array in the <script> at the bottom of
+       this file. Everything else builds itself from that.
+     ============================================================ */
+
+  :root{
+    --red: #b32424;
+    --red-dark: #8f1d1d;
+    --ink: #1f2328;
+    --muted: #5b6270;
+    --line: #e3e1dc;
+    --panel: #f7f6f3;
+    --panel-2: #ffffff;
+    --bg: #fbfaf8;
+    --radius: 10px;
+    --max-width: 1100px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.45;
+  }
+
+  .wrap{
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 110px 20px 80px;
+  }
+
+  /* ---- Header ---- */
+  header{
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  header h1{
+    font-size: 34px;
+    letter-spacing: 0.5px;
+    margin: 0 0 8px;
+    font-weight: 800;
+  }
+  header p{
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  header .rule{
+    height: 4px;
+    background: var(--red);
+    border-radius: 2px;
+  }
+
+  /* ---- Instructions box ---- */
+  .instructions{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin: 24px 0;
+  }
+  .instructions .label{
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .instructions ul{
+    margin: 0;
+    padding-left: 20px;
+  }
+  .instructions li{
+    margin-bottom: 8px;
+  }
+  .instructions b{ color: var(--red-dark); }
+
+  .ref-photos{
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 28px 0 8px;
+  }
+  .ref-photos figure{
+    margin: 0;
+    text-align: center;
+  }
+  .ref-photos img{
+    width: 260px;
+    max-width: 80vw;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    display: block;
+  }
+  .ref-photos figcaption{
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .ref-note{
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin: 14px 0 4px;
+  }
+
+  /* ---- Section headers ---- */
+  .section-title{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--red-dark);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 40px 0 16px;
+  }
+  .section-title::before{
+    content: "";
+    display: block;
+    width: 4px;
+    height: 22px;
+    background: var(--red);
+    border-radius: 2px;
+  }
+
+  .measurements-heading{
+    text-align: center;
+    margin: 48px 0 8px;
+  }
+  .measurements-heading h2{
+    display: inline-block;
+    font-size: 24px;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    margin: 0;
+  }
+  .tape-note{
+    text-align: center;
+    margin: 18px 0 34px;
+  }
+  .tape-note img{
+    width: 220px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    display: block;
+    margin: 10px auto;
+  }
+  .tape-note .label{
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  /* ---- Basic info panel ---- */
+  .panel{
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+  }
+
+  .field-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 28px;
+  }
+  @media (max-width: 720px){
+    .field-grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px){
+    .field-grid{ grid-template-columns: 1fr; }
+  }
+
+  .field label{
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .field input[type="text"],
+  .field input[type="number"],
+  .field select{
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cfcdc7;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .field input:focus,
+  .field select:focus{
+    outline: 2px solid var(--red);
+    outline-offset: 1px;
+  }
+
+  /* ---- Measurement cards ---- */
+  .measure-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 720px){
+    .measure-grid{ grid-template-columns: 1fr; }
+  }
+
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card .photo{
+    background: #ececec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+  }
+  .card .photo img{
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    display: block;
+  }
+  .card .body{
+    padding: 16px 18px 20px;
+    border-top: 1px solid var(--line);
+    background: #fff;
+  }
+  .card .title{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .card .num{
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card .desc{
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .card .desc b{ color: var(--red-dark); }
+
+  .size-row{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .size-row input{
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #cfcdc7;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+  }
+  .size-row input:focus{
+    outline: 2px solid var(--red);
+    outline-offset: 1px;
+  }
+  .size-row .unit{
+    color: var(--muted);
+    font-size: 14px;
+    flex: none;
+  }
+
+  /* ---- Submit area ---- */
+  .submit-row{
+    text-align: center;
+    margin-top: 46px;
+  }
+  #downloadBtn{
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 18px 40px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #downloadBtn:hover{ background: var(--red-dark); }
+  .status{
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* ---- Force header into light/scrolled state, no dark hero on this page ---- */
+  #header {
+    background: #FAFAFA !important;
+    border-bottom: 1px solid #E8E8E8 !important;
+    padding: 1rem 0 !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04) !important;
+  }
+  #header .header__title { color: #111111 !important; display: inline-block !important; }
+  #header .header__nav-link { color: #4A4A4A !important; }
+  #header .header__nav-link:hover { color: #B3121B !important; }
+  #header .header__nav-link.active {
+    color: #B3121B !important;
+    font-weight: 700;
+    position: relative;
+  }
+  #header .header__nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #B3121B;
+    border-radius: 2px;
+  }
+  #header .header__cta { background: #B3121B; border-color: #B3121B; color: #FAFAFA; }
+  #header .header__mobile-toggle { color: #111111 !important; }
+  #header .header__logo { height: 38px !important; margin: 0 !important; }
+
+  /* ---- Back to Home Button ---- */
+  .bm-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #B3121B;
+    text-decoration: none;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid rgba(179, 18, 27, 0.3);
+    border-radius: 6px;
+    background: #ffffff;
+    transition: all 0.22s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .bm-back-btn:hover {
+    background: #B3121B;
+    color: #ffffff;
+    border-color: #B3121B;
+    transform: translateX(-3px);
+    box-shadow: 0 4px 12px rgba(179, 18, 27, 0.25);
+  }
+
+  /* ── Mobile responsive ─────────────────────────────────── */
+  @media (max-width: 720px){
+    .wrap{ padding-left: 16px; padding-right: 16px; }
+    .panel{ padding: 20px 16px; }
+    .section-title{ font-size: 18px; }
+    .measurements-heading{ font-size: 20px; }
+    .instructions{ font-size: 14px; }
+    .ref-photos{ grid-template-columns: 1fr; }
+    .size-row{ flex-direction: column; align-items: stretch; gap: 10px; }
+    .bm-back-btn{ font-size: 13px; padding: 8px 12px; }
+  }
+
+  @media (max-width: 480px){
+    .wrap{ padding-left: 12px; padding-right: 12px; }
+    .panel{ padding: 16px 12px; border-radius: 10px; }
+    .field-grid{ gap: 14px; }
+    /* 16px prevents iOS Safari from zooming in when a field is focused. */
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select{ font-size: 16px; padding: 12px; }
+    .field label{ font-size: 13px; }
+    .submit-row{ flex-direction: column; align-items: stretch; gap: 10px; }
+    .submit-row button,
+    .submit-row a{ width: 100%; min-height: 48px; justify-content: center; }
+    .tape-note, .ref-note{ font-size: 12px; }
+    .status{ font-size: 13px; }
+  }
+
+  /* Tables/wide blocks must scroll inside themselves, never widen the page. */
+  @media (max-width: 720px){
+    table{ display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  }
+
+  </style>
+</head>
+<body>
+
+  <!-- ════ PREMIUM CUSTOM CURSOR ════ -->
+  <img src="../assets/logo_with_not_background.png" alt="" class="cursor__logo" id="cursorLogo" aria-hidden="true">
+  <div class="cursor__dot" id="cursorDot"></div>
+
+  <!-- ════ HEADER ════ -->
+  <header class="header" id="header">
+    <div class="container header__container">
+      <a href="../index.html" class="header__brand" aria-label="RaceOn Homepage">
+        <img src="../assets/outline_logo.png" alt="RaceOn" class="header__logo" id="headerLogo">
+        <span class="header__title">RACE<span class="header__title-accent">ON</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="header__nav-list">
+          <li><a href="../products.html" class="header__nav-link">Products</a></li>
+          <li><a href="body_measurement.html" class="header__nav-link active">Body Measurement</a></li>
+          <li><a href="../index.html#customizer" class="header__nav-link">Custom Design</a></li>
+          <li><a href="../about.html"      class="header__nav-link">About Us</a></li>
+          <li><a href="../index.html#contact"    class="header__nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="../index.html#contact" class="header__cta">Contact Us</a>
+
+      <button class="header__mobile-toggle" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+<div class="wrap">
+
+  <div style="margin-bottom: 1.25rem;">
+    <a href="../index.html" class="bm-back-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Back to Home</span>
+    </a>
+  </div>
+
+  <header>
+    <h1>RACEON, Body Measurements</h1>
+    <p>Please use the proper measuring tape in Centimeters</p>
+    <div class="rule"></div>
+  </header>
+
+  <div class="instructions">
+    <div class="label">Instructions:</div>
+    <ul>
+      <li>All measurements must be taken in <b>Centimeters</b>.</li>
+      <li>Take all measurements with <b>no clothes or undersuit</b> on.</li>
+      <li>Do NOT take measurements tight or loose, write exactly what the tape shows.</li>
+      <li>If you use an airbag vest / back protector / chest protector, take all measurements without it first, then repeat measurements <b>#2, #3, #4, #5 and #28</b> again <b>with</b> the vest/protector on.</li>
+      <li><b>Tie a string around the Waist line/Navel</b>this will ensure all measurements are taken from the same location.</li>
+    </ul>
+  </div>
+
+  <div class="ref-photos">
+    <figure>
+      <img src="images/waist-floor-front.jpg" alt="Waist to floor front reference photo">
+      <figcaption>Waist to floor (Front)</figcaption>
+    </figure>
+    <figure>
+      <img src="images/waist-floor-back.jpg" alt="Waist to floor back reference photo">
+      <figcaption>Waist to floor (Back)</figcaption>
+    </figure>
+  </div>
+  <p class="ref-note">Make sure when you measure from Waist reference to floor (Front and Back), it should be the same measurement.</p>
+
+  <!-- ============ BASIC INFO ============ -->
+  <div class="section-title">Basic Info</div>
+  <div class="panel">
+    <div class="field-grid" id="basicInfoGrid"></div>
+  </div>
+
+  <!-- ============ MEASUREMENTS ============ -->
+  <div class="measurements-heading"><h2>MEASUREMENTS</h2></div>
+  <div class="tape-note">
+    <span class="label">ENGLISH:</span> PLEASE USE THE PROPER MEASURING TAPE IN CENTIMETERS
+    <img src="images/tape-icon.jpg" alt="Use a soft tape measure, not a metal tape measure">
+  </div>
+
+  <div class="measure-grid" id="measureGrid"></div>
+
+  <!-- ============ SUIT IMAGES UPLOAD ============ -->
+  <div class="section-title">Suit Reference Images</div>
+  <div class="panel" style="margin-top: 16px;">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B3121B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <polyline points="21 15 16 10 5 21"></polyline>
+      </svg>
+      <span style="font-weight:700; font-size:15px; color:var(--ink);">Upload Your Suit Images (Optional)</span>
+    </div>
+    <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px; line-height:1.5;">
+      Upload photos of your current racing suit, preferred colors, sponsor logos, or design graphics. You can select multiple images. These will be appended to your specification PDF.
+    </p>
+
+    <!-- Custom Drag/Drop File Selector -->
+    <div id="uploadDropZone" style="border: 2px dashed #cfcdc7; border-radius: 10px; padding: 26px; text-align: center; background: #faf9f6; cursor: pointer; transition: all 0.25s ease;">
+      <input type="file" id="suitImagesInput" accept="image/*" multiple style="display: none;">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 8px;">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="17 8 12 3 7 8"></polyline>
+        <line x1="12" y1="3" x2="12" y2="15"></line>
+      </svg>
+      <div style="font-weight: 700; font-size: 14px; color: var(--ink); margin-bottom: 4px;">Click or Drag & Drop Suit Photos Here</div>
+      <div style="font-size: 12px; color: var(--muted);">Supports PNG, JPG, JPEG, WEBP (Multiple images allowed)</div>
+    </div>
+
+    <!-- Uploaded Thumbnails Preview Grid -->
+    <div id="suitImagesPreview" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px;"></div>
+  </div>
+
+  <div class="submit-row">
+    <button id="downloadBtn">Download PDF with My Sizes</button>
+    <div class="status" id="statusMsg"></div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ============================================================
+   EDIT HERE, this is the only part you should need to touch.
+   ============================================================ */
+
+// Basic info fields (dropdowns / text inputs at the top of the form)
+const BASIC_INFO = [
+  { id: "name",       label: "Name",           type: "text" },
+  { id: "weight",     label: "Weight (kg)",     type: "number" },
+  { id: "gender",     label: "Gender",          type: "select", options: ["Select","Male","Female","Kid"] },
+  { id: "suitType",   label: "Suit Type",       type: "select", options: ["Select","1 Piece","2 Piece"] },
+  { id: "zipper",     label: "Zipper",          type: "select", options: ["Select","YKK Plastic","YKK Brass"] },
+  { id: "perforated", label: "Perforated",      type: "select", options: ["Select","Perforated","Not Perforated"] },
+  { id: "liningType", label: "Inside Lining",   type: "select", options: ["Select","Fixed","Removable"] },
+  { id: "hump",       label: "Hump",            type: "select", options: ["Select","Hump","No Hump"] },
+  { id: "boots",      label: "Boots",           type: "select", options: ["Select","Boots over suit","Suit over boots"] },
+  { id: "airbagVest", label: "Airbag / Vest Protector Compatibility", type: "select", options: ["Select","Yes","No"] }
+];
+
+// The 30 numbered measurements. img = filename inside /images.
+const MEASUREMENTS = [
+  { n:1,  title:"Neck",                    desc:"Measure around Neck to your Sternum.", img:"m01-neck.jpg" },
+  { n:2,  title:"Chest",                   desc:"Measure through the widest part of the chest and back, usually at the level of the nipples. (Make sure the tape does not loosen in the back)", img:"m02-chest.jpg" },
+  { n:3,  title:"Under Chest",             desc:"Measure just below your chest around your back. (Make sure the tape does not loosen in the back)", img:"m03-under-chest.jpg" },
+  { n:4,  title:"Waistline (Navel)",       desc:"Measure around the widest part of the waist thru your back at the level of the navel. (This is the area you tied a string around)", img:"m04-waistline.jpg" },
+  { n:5,  title:"Hips",                    desc:"Measure through the widest part and the middle of the butt.", img:"m05-hips.jpg" },
+  { n:6,  title:"Upper Thigh",             desc:"Measure around the widest and tallest part of the thigh. (Flex your leg slightly and make force as in the photo)", img:"m06-upper-thigh.jpg" },
+  { n:7,  title:"Lower Thigh",             desc:"Measure around the lower thigh. (Flex your leg slightly and make force as in the photo)", img:"m07-lower-thigh.jpg" },
+  { n:8,  title:"Knee",                    desc:"Measure around the center of the knee with your knee bent.", img:"m08-knee.jpg" },
+  { n:9,  title:"Calf",                    desc:"Measure around the widest part of the calf. (Flex your leg slightly)", img:"m09-calf.jpg" },
+  { n:10, title:"Ankle",                   desc:"Measure around the ankle just above the bone.", img:"m10-ankle.jpg" },
+  { n:11, title:"Wrist",                   desc:"Measure the Wrist above the Wrist bone.", img:"m11-wrist.jpg" },
+  { n:12, title:"Forearm",                 desc:"Measure the widest part of the Forearm while making a fist in this position.", img:"m12-forearm.jpg" },
+  { n:13, title:"Elbow",                   desc:"Measure around your elbow while in this position.", img:"m13-elbow.jpg" },
+  { n:14, title:"Biceps",                  desc:"Measure the widest part of the Biceps while making a fist in this position.", img:"m14-biceps.jpg" },
+  { n:15, title:"Armhole",                 desc:"Measure around your armhole in this position.", img:"m15-armhole.jpg" },
+  { n:16, title:"Shoulder to Shoulder",    desc:"Measure from arm drop to arm drop. (Pivot point)", img:"m16-shoulder-to-shoulder.jpg" },
+  { n:17, title:"Shoulder to Elbow",       desc:"Measure from the tip of the shoulder to the center of the elbow. (Shoulder drop)", img:"m17-shoulder-to-elbow.jpg" },
+  { n:18, title:"Elbow to Wrist Bone",     desc:"Measure from the center of the elbow to the wrist bone. Note: 17 + 18 must equal (or be within 1cm of) #19.", img:"m18-elbow-to-wrist-bone.jpg" },
+  { n:19, title:"Arm Length",              desc:"Measure from the tip of the Shoulder to the Wrist bone. (Arm bent)", img:"m19-arm-length.jpg" },
+  { n:20, title:"Waist to Center of Knee", desc:"Measure from waist to center of knee reference mark.", img:"m20-waist-to-knee.jpg" },
+  { n:21, title:"Center of Knee to Ankle", desc:"Measure from center of knee mark to ankle mark.", img:"m21-knee-to-ankle.jpg" },
+  { n:22, title:"Waist to Ankle",          desc:"Measure from waist reference mark to ankle reference mark. Note: #20 + #21 must equal (or be very close to) #22.", img:"m22-waist-to-ankle.jpg" },
+  { n:23, title:"Inseam Length",           desc:"With the leg straight, measure from the groin (high up) to just above the ankle bone reference mark.", img:"m23-inseam.jpg" },
+  { n:24, title:"Inside Knee to Ankle",    desc:"With the leg straight, measure from center of knee reference point to the ankle bone reference mark.", img:"m24-inside-knee-to-ankle.jpg" },
+  { n:25, title:"Front of Neck to Waistline/Navel", desc:"Measure from (Sternum) hole to Waistline/navel reference line.", img:"m25-front-neck-to-waist.jpg" },
+  { n:26, title:"Back of Neck to Waistline", desc:"Measure from the back of the Neck to the Waistline reference line.", img:"m26-back-neck-to-waist.jpg" },
+  { n:27, title:"Waistline to Waistline",  desc:"Measure from Waistline to Waistline through crotch. Note: #25 + #26 + #27 must equal #28.", img:"m27-waistline-to-waistline.jpg" },
+  { n:28, title:"Neck to Neck",            desc:"Measure from front of Neck through crotch to the back of the Neck.", img:"m28-neck-to-neck.jpg" },
+  { n:29, title:"Neck to Ankle",           desc:"Measure from back of Neck to ankle reference mark.", img:"m29-neck-to-ankle.jpg" },
+  { n:30, title:"Total Height",            desc:"Measure from top of head to floor.", img:"m30-total-height.jpg" }
+];
+
+/* ============================================================
+   BUILD THE PAGE, no need to edit below this line.
+   ============================================================ */
+
+const basicGrid = document.getElementById("basicInfoGrid");
+BASIC_INFO.forEach(f => {
+  const wrap = document.createElement("div");
+  wrap.className = "field";
+  const label = document.createElement("label");
+  label.textContent = f.label;
+  label.setAttribute("for", f.id);
+  wrap.appendChild(label);
+
+  let input;
+  if (f.type === "select") {
+    input = document.createElement("select");
+    f.options.forEach(opt => {
+      const o = document.createElement("option");
+      o.value = opt === "Select" ? "" : opt;
+      o.textContent = opt;
+      input.appendChild(o);
+    });
+  } else {
+    input = document.createElement("input");
+    input.type = f.type;
+  }
+  input.id = f.id;
+  input.name = f.id;
+  wrap.appendChild(input);
+  basicGrid.appendChild(wrap);
+});
+
+const measureGrid = document.getElementById("measureGrid");
+MEASUREMENTS.forEach(m => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="photo"><img src="images/${m.img}" alt="${m.title} measurement photo"></div>
+    <div class="body">
+      <div class="title"><span class="num">${m.n}</span>${m.title}</div>
+      <div class="desc">${m.desc}</div>
+      <div class="size-row">
+        <input type="number" step="0.1" inputmode="decimal" id="m${m.n}" placeholder="Enter size">
+        <span class="unit">cm</span>
+      </div>
+    </div>
+  `;
+  measureGrid.appendChild(card);
+});
+
+/* ---- Airbag vest section (shown after card #30 when airbagVest = Yes) ---- */
+const AIRBAG_FIELDS = [
+  { n: 2,  title: "Chest" },
+  { n: 3,  title: "Under Chest" },
+  { n: 4,  title: "Waistline (Navel)" },
+  { n: 5,  title: "Hips" },
+  { n: 28, title: "Neck to Neck" }
+];
+
+const airbagSection = document.createElement("div");
+airbagSection.id = "airbag-section";
+airbagSection.style.cssText = "display:none; margin-top:32px;";
+airbagSection.innerHTML = `
+  <div style="
+    background:#fff;
+    border:2px solid var(--red);
+    border-radius:var(--radius);
+    padding:24px 28px 20px;
+    margin-bottom:28px;
+  ">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+      <div style="width:4px;height:26px;background:var(--red);border-radius:2px;flex-shrink:0;"></div>
+      <span style="font-weight:800;font-size:15px;color:var(--red-dark);letter-spacing:0.5px;text-transform:uppercase;">Airbag Vest / Protector, Additional Measurements</span>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);line-height:1.6;margin:0 0 20px;">
+      Since you are using an airbag vest / back protector / chest protector, please repeat measurements
+      <strong style="color:var(--red-dark);">#2, #3, #4, #5 and #28</strong> below,
+      this time <strong style="color:var(--red-dark);">with the vest / protector on</strong>.
+      These values will be used to ensure the suit fits correctly over your protection.
+    </p>
+    <div class="measure-grid" id="airbag-grid"></div>
+  </div>
+`;
+measureGrid.parentNode.insertBefore(airbagSection, measureGrid.nextSibling);
+
+const airbagGrid = document.getElementById("airbag-grid");
+AIRBAG_FIELDS.forEach(f => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="body" style="padding:18px 18px 18px;">
+      <div class="title" style="margin-bottom:6px;">
+        <span class="num">${f.n}</span>${f.title}
+        <span style="margin-left:8px;font-size:11px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px;border-radius:20px;vertical-align:middle;">WITH VEST</span>
+      </div>
+      <div class="desc" style="margin-bottom:12px;color:var(--red-dark);font-size:13px;font-weight:500;">
+        Repeat measurement #${f.n} with airbag vest / protector on
+      </div>
+      <div class="size-row">
+        <input type="number" step="0.1" inputmode="decimal" id="ab${f.n}" placeholder="Enter size with vest">
+        <span class="unit">cm</span>
+      </div>
+    </div>
+  `;
+  airbagGrid.appendChild(card);
+});
+
+/* Wire the airbagVest select to show/hide the section */
+function syncAirbagSection() {
+  const val = document.getElementById("airbagVest")?.value;
+  airbagSection.style.display = (val === "Yes") ? "block" : "none";
+}
+document.getElementById("airbagVest")?.addEventListener("change", syncAirbagSection);
+syncAirbagSection();
+
+/* ---- SUIT REFERENCE IMAGES UPLOAD LOGIC ---- */
+let uploadedSuitImages = [];
+
+const dropZone = document.getElementById('uploadDropZone');
+const fileInput = document.getElementById('suitImagesInput');
+
+if (dropZone && fileInput) {
+  dropZone.addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', (e) => {
+    handleFiles(e.target.files);
+  });
+
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.style.borderColor = 'var(--red)';
+    dropZone.style.background = '#fff5f5';
+  });
+
+  dropZone.addEventListener('dragleave', (e) => {
+    e.preventDefault();
+    dropZone.style.borderColor = '#cfcdc7';
+    dropZone.style.background = '#faf9f6';
+  });
+
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.style.borderColor = '#cfcdc7';
+    dropZone.style.background = '#faf9f6';
+    if (e.dataTransfer.files) {
+      handleFiles(e.dataTransfer.files);
+    }
+  });
+}
+
+function handleFiles(files) {
+  Array.from(files).forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const dataUrl = e.target.result;
+      const img = new Image();
+      img.onload = () => {
+        const item = {
+          id: Date.now() + Math.random().toString(36).substr(2, 5),
+          name: file.name,
+          dataUrl: dataUrl,
+          width: img.naturalWidth || img.width || 100,
+          height: img.naturalHeight || img.height || 100
+        };
+        uploadedSuitImages.push(item);
+        renderImagePreviews();
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderImagePreviews() {
+  const container = document.getElementById('suitImagesPreview');
+  if (!container) return;
+  container.innerHTML = '';
+  uploadedSuitImages.forEach((imgObj) => {
+    const box = document.createElement('div');
+    box.style.cssText = 'position:relative; width:100px; height:100px; border-radius:8px; border:1px solid #cfcdc7; overflow:hidden; background:#eee; flex-shrink:0; box-shadow:0 2px 8px rgba(0,0,0,0.06);';
+    box.innerHTML = `
+      <img src="${imgObj.dataUrl}" style="width:100%; height:100%; object-fit:cover;">
+      <button type="button" onclick="removeSuitImage('${imgObj.id}')" style="position:absolute; top:4px; right:4px; width:22px; height:22px; border-radius:50%; background:rgba(179,18,27,0.9); color:#fff; border:none; cursor:pointer; font-size:12px; font-weight:bold; display:flex; align-items:center; justify-content:center;" title="Remove image">&times;</button>
+    `;
+    container.appendChild(box);
+  });
+}
+
+window.removeSuitImage = function(id) {
+  uploadedSuitImages = uploadedSuitImages.filter(item => item.id !== id);
+  renderImagePreviews();
+};
+
+/* Convert image URL to Base64 data URL & dimensions for jsPDF */
+function getBase64ImageFromUrl(url) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'Anonymous';
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      resolve({
+        dataUrl: canvas.toDataURL('image/png'),
+        width: w,
+        height: h
+      });
+    };
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+}
+
+/* Render RACEON title using browser's native Racing Mega Race font via HTML Canvas */
+function generateBrandTextLogoDataUrl() {
+  return new Promise((resolve) => {
+    const renderText = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 400;
+        canvas.height = 100;
+        const ctx = canvas.getContext('2d');
+
+        ctx.font = '700 48px "Racing Mega Race", sans-serif';
+        ctx.textBaseline = 'top';
+
+        // RACE in black
+        ctx.fillStyle = '#111111';
+        ctx.fillText('RACE', 0, 10);
+        const raceW = ctx.measureText('RACE').width;
+
+        // ON in Red
+        ctx.fillStyle = '#B3121B';
+        ctx.fillText('ON', raceW, 10);
+        const onW = ctx.measureText('ON').width;
+        const totalW = Math.ceil(raceW + onW);
+
+        // Crop canvas tightly around the rendered text
+        const crop = document.createElement('canvas');
+        crop.width = totalW || 200;
+        crop.height = 65;
+        const cropCtx = crop.getContext('2d');
+        cropCtx.drawImage(canvas, 0, 0, crop.width, 65, 0, 0, crop.width, 65);
+
+        resolve({
+          dataUrl: crop.toDataURL('image/png'),
+          width: crop.width,
+          height: 65
+        });
+      } catch (e) {
+        resolve(null);
+      }
+    };
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(renderText).catch(renderText);
+    } else {
+      renderText();
+    }
+  });
+}
+
+/* ---- PREMIUM HIGH-RESOLUTION PDF GENERATOR ---- */
+document.getElementById("downloadBtn").addEventListener("click", async () => {
+  const statusEl = document.getElementById("statusMsg");
+  statusEl.textContent = "Generating professional specification PDF...";
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({
+    orientation: "portrait",
+    unit: "mm",
+    format: "a4"
+  });
+
+  const pageWidth = doc.internal.pageSize.getWidth();   // 210mm
+  const pageHeight = doc.internal.pageSize.getHeight(); // 297mm
+  const margin = 14;
+  const contentWidth = pageWidth - (margin * 2);        // 182mm
+
+  // Preload logo Base64 & Custom Brand Font Text Image
+  const logoObj = await getBase64ImageFromUrl('../assets/outline_logo.png');
+  const brandTextObj = await generateBrandTextLogoDataUrl();
+
+  // Header & Footer helper
+  function addPDFHeaderAndFooter(pageNum, totalPages) {
+    // Top Bar Background
+    doc.setFillColor(250, 250, 250);
+    doc.rect(0, 0, pageWidth, 28, "F");
+
+    // Red Accent Line under Header
+    doc.setFillColor(179, 18, 27);
+    doc.rect(0, 27.5, pageWidth, 1, "F");
+
+    // Draw Eagle Logo Icon on Header
+    if (logoObj && logoObj.dataUrl) {
+      try {
+        doc.addImage(logoObj.dataUrl, "PNG", margin, 4.5, 17, 17);
+      } catch (err) {}
+    }
+
+    // Brand Title: RACEON rendered in custom Racing Mega Race font image
+    const textX = margin + 20;
+    if (brandTextObj && brandTextObj.dataUrl) {
+      try {
+        const textH = 7.5;
+        const textW = (textH / brandTextObj.height) * brandTextObj.width;
+        doc.addImage(brandTextObj.dataUrl, "PNG", textX, 7.5, textW, textH);
+      } catch (err) {
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(16);
+        doc.setTextColor(17, 17, 17);
+        doc.text("RACE", textX, 14.5);
+        const raceW = doc.getTextWidth("RACE");
+        doc.setTextColor(179, 18, 27);
+        doc.text("ON", textX + raceW, 14.5);
+      }
+    } else {
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.setTextColor(17, 17, 17);
+      doc.text("RACE", textX, 14.5);
+      const raceW = doc.getTextWidth("RACE");
+      doc.setTextColor(179, 18, 27);
+      doc.text("ON", textX + raceW, 14.5);
+    }
+
+    // Subtitle under RACEON Title
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(7.5);
+    doc.setTextColor(110, 110, 110);
+    doc.text("MADE-TO-MEASURE SPECIFICATION SHEET", textX, 20);
+
+    // Right Header Metadata
+    const dateStr = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+    doc.setFontSize(8);
+    doc.setTextColor(80, 80, 80);
+    doc.text(`DATE: ${dateStr}`, pageWidth - margin, 12, { align: "right" });
+    doc.text(`DOC ID: RO-FIT-${Date.now().toString().slice(-6)}`, pageWidth - margin, 17.5, { align: "right" });
+
+    // Footer Divider Line
+    doc.setDrawColor(220, 220, 220);
+    doc.setLineWidth(0.3);
+    doc.line(margin, pageHeight - 12, pageWidth - margin, pageHeight - 12);
+
+    // Footer Text
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.5);
+    doc.setTextColor(120, 120, 120);
+    doc.text("RACEON GEAR, Custom Motorcycle Racing Suits  |  raceongear@gmail.com  |  +92 339 8011139", margin, pageHeight - 7);
+    if (totalPages) {
+      doc.text(`Page ${pageNum} of ${totalPages}`, pageWidth - margin, pageHeight - 7, { align: "right" });
+    }
+  }
+
+  let y = 35;
+
+  // ── SECTION 1: RIDER & ORDER SPECIFICATIONS ──
+  doc.setFillColor(179, 18, 27);
+  doc.rect(margin, y, 3, 7, "F");
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(11);
+  doc.setTextColor(179, 18, 27);
+  doc.text("1. RIDER & ORDER SPECIFICATIONS", margin + 5, y + 5.5);
+  y += 10;
+
+  // Render Basic Info in 2-Column Table Grid
+  const basicPairs = [];
+  BASIC_INFO.forEach(f => {
+    const val = document.getElementById(f.id)?.value || "N/A";
+    basicPairs.push({ label: f.label, val: val });
+  });
+
+  const colWidth = (contentWidth - 6) / 2;
+  const rowHeight = 7;
+
+  doc.setFontSize(8.5);
+  for (let i = 0; i < basicPairs.length; i += 2) {
+    const item1 = basicPairs[i];
+    const item2 = basicPairs[i + 1];
+
+    // Col 1 Box
+    doc.setFillColor(247, 246, 243);
+    doc.rect(margin, y, colWidth, rowHeight, "F");
+    doc.setDrawColor(230, 228, 222);
+    doc.rect(margin, y, colWidth, rowHeight, "D");
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(60, 60, 60);
+    doc.text(`${item1.label}:`, margin + 3, y + 4.8);
+    doc.setFont("helvetica", "normal");
+    doc.setTextColor(17, 17, 17);
+    doc.text(String(item1.val), margin + 38, y + 4.8);
+
+    // Col 2 Box
+    if (item2) {
+      const x2 = margin + colWidth + 6;
+      doc.setFillColor(247, 246, 243);
+      doc.rect(x2, y, colWidth, rowHeight, "F");
+      doc.rect(x2, y, colWidth, rowHeight, "D");
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(60, 60, 60);
+      doc.text(`${item2.label}:`, x2 + 3, y + 4.8);
+      doc.setFont("helvetica", "normal");
+      doc.setTextColor(17, 17, 17);
+      doc.text(String(item2.val), x2 + 38, y + 4.8);
+    }
+    y += rowHeight + 1.5;
+  }
+
+  y += 6;
+
+  // ── SECTION 2: 36-POINT BODY MEASUREMENTS (2-COLUMN TABLE) ──
+  doc.setFillColor(179, 18, 27);
+  doc.rect(margin, y, 3, 7, "F");
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(11);
+  doc.setTextColor(179, 18, 27);
+  doc.text("2. 36-POINT BODY MEASUREMENTS (ALL SIZES IN CM)", margin + 5, y + 5.5);
+  y += 10;
+
+  // Table Header
+  const tableColWidth = (contentWidth - 6) / 2;
+
+  function drawTableHeader(yPos) {
+    doc.setFillColor(17, 17, 17);
+    doc.rect(margin, yPos, tableColWidth, 6, "F");
+    doc.rect(margin + tableColWidth + 6, yPos, tableColWidth, 6, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8);
+    doc.setTextColor(255, 255, 255);
+
+    doc.text("#  MEASUREMENT FIELD", margin + 3, yPos + 4.2);
+    doc.text("SIZE (CM)", margin + tableColWidth - 4, yPos + 4.2, { align: "right" });
+
+    const x2 = margin + tableColWidth + 6;
+    doc.text("#  MEASUREMENT FIELD", x2 + 3, yPos + 4.2);
+    doc.text("SIZE (CM)", x2 + tableColWidth - 4, yPos + 4.2, { align: "right" });
+  }
+
+  drawTableHeader(y);
+  y += 6;
+
+  const halfLen = Math.ceil(MEASUREMENTS.length / 2); // 15 rows
+  doc.setFontSize(8);
+
+  for (let i = 0; i < halfLen; i++) {
+    if (y > 270) {
+      doc.addPage();
+      y = 35;
+      drawTableHeader(y);
+      y += 6;
+    }
+
+    const leftM = MEASUREMENTS[i];
+    const rightM = MEASUREMENTS[i + halfLen];
+
+    const isEven = i % 2 === 0;
+    const bgFill = isEven ? [255, 255, 255] : [247, 246, 243];
+
+    // Left Cell
+    if (leftM) {
+      const leftVal = document.getElementById(`m${leftM.n}`)?.value || "N/A";
+      doc.setFillColor(...bgFill);
+      doc.rect(margin, y, tableColWidth, 6, "F");
+      doc.setDrawColor(235, 233, 227);
+      doc.rect(margin, y, tableColWidth, 6, "D");
+
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(179, 18, 27);
+      doc.text(`${leftM.n}.`, margin + 3, y + 4.2);
+
+      doc.setFont("helvetica", "normal");
+      doc.setTextColor(30, 30, 30);
+      doc.text(leftM.title, margin + 9, y + 4.2);
+
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(leftVal === "N/A" ? 150 : 17);
+      doc.text(leftVal !== "N/A" ? `${leftVal} cm` : "N/A", margin + tableColWidth - 4, y + 4.2, { align: "right" });
+    }
+
+    // Right Cell
+    if (rightM) {
+      const rightVal = document.getElementById(`m${rightM.n}`)?.value || "N/A";
+      const x2 = margin + tableColWidth + 6;
+      doc.setFillColor(...bgFill);
+      doc.rect(x2, y, tableColWidth, 6, "F");
+      doc.setDrawColor(235, 233, 227);
+      doc.rect(x2, y, tableColWidth, 6, "D");
+
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(179, 18, 27);
+      doc.text(`${rightM.n}.`, x2 + 3, y + 4.2);
+
+      doc.setFont("helvetica", "normal");
+      doc.setTextColor(30, 30, 30);
+      doc.text(rightM.title, x2 + 9, y + 4.2);
+
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(rightVal === "N/A" ? 150 : 17);
+      doc.text(rightVal !== "N/A" ? `${rightVal} cm` : "N/A", x2 + tableColWidth - 4, y + 4.2, { align: "right" });
+    }
+
+    y += 6;
+  }
+
+  // ── SECTION 3: AIRBAG VEST MEASUREMENTS (IF APPLICABLE) ──
+  const hasAirbag = document.getElementById("airbagVest")?.value === "Yes";
+  if (hasAirbag) {
+    if (y > 240) {
+      doc.addPage();
+      y = 35;
+    } else {
+      y += 6;
+    }
+
+    doc.setFillColor(179, 18, 27);
+    doc.rect(margin, y, 3, 7, "F");
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.setTextColor(179, 18, 27);
+    doc.text("3. AIRBAG VEST / PROTECTOR MEASUREMENTS (WITH VEST ON)", margin + 5, y + 5.5);
+    y += 10;
+
+    doc.setFillColor(179, 18, 27);
+    doc.rect(margin, y, contentWidth, 6, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8);
+    doc.setTextColor(255, 255, 255);
+    doc.text("#  SPECIFIC MEASUREMENT FIELD", margin + 3, y + 4.2);
+    doc.text("SIZE WITH VEST (CM)", margin + contentWidth - 4, y + 4.2, { align: "right" });
+    y += 6;
+
+    AIRBAG_FIELDS.forEach((f, idx) => {
+      const abVal = document.getElementById(`ab${f.n}`)?.value || "N/A";
+      const isEven = idx % 2 === 0;
+      doc.setFillColor(isEven ? 255 : 247, isEven ? 255 : 246, isEven ? 255 : 243);
+      doc.rect(margin, y, contentWidth, 6.5, "F");
+      doc.setDrawColor(235, 233, 227);
+      doc.rect(margin, y, contentWidth, 6.5, "D");
+
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(179, 18, 27);
+      doc.text(`#${f.n}`, margin + 3, y + 4.5);
+
+      doc.setFont("helvetica", "normal");
+      doc.setTextColor(30, 30, 30);
+      doc.text(`${f.title} (With Protection Vest)`, margin + 12, y + 4.5);
+
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(abVal === "N/A" ? 150 : 17);
+      doc.text(abVal !== "N/A" ? `${abVal} cm` : "N/A", margin + contentWidth - 4, y + 4.5, { align: "right" });
+      y += 6.5;
+    });
+  }
+
+  // ── SECTION 4: UPLOADED SUIT IMAGES ──
+  if (uploadedSuitImages.length > 0) {
+    doc.addPage();
+    y = 35;
+
+    doc.setFillColor(179, 18, 27);
+    doc.rect(margin, y, 3, 7, "F");
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.setTextColor(179, 18, 27);
+    doc.text("4. CLIENT SUIT REFERENCE IMAGES & LIVERY GRAPHICS", margin + 5, y + 5.5);
+    y += 10;
+
+    const cardWidth = 84;
+    const cardHeight = 94;
+    const gapX = 14;
+    const gapY = 14;
+
+    for (let i = 0; i < uploadedSuitImages.length; i++) {
+      if (i > 0 && i % 4 === 0) {
+        doc.addPage();
+        y = 35;
+      }
+
+      const col = i % 2;
+      const row = Math.floor((i % 4) / 2);
+      const posX = margin + (col * (cardWidth + gapX));
+      const posY = y + (row * (cardHeight + gapY));
+
+      // Container Box Frame
+      doc.setFillColor(247, 246, 243);
+      doc.rect(posX, posY, cardWidth, cardHeight, "F");
+      doc.setDrawColor(215, 213, 207);
+      doc.rect(posX, posY, cardWidth, cardHeight, "D");
+
+      // Calculate Original Aspect Ratio Fitting inside the Box
+      const imgObj = uploadedSuitImages[i];
+      const maxW = cardWidth - 4;
+      const maxH = cardHeight - 4;
+      const origW = imgObj.width || 100;
+      const origH = imgObj.height || 100;
+      const imgAspect = origW / origH;
+      const boxAspect = maxW / maxH;
+
+      let drawW, drawH;
+      if (imgAspect > boxAspect) {
+        drawW = maxW;
+        drawH = maxW / imgAspect;
+      } else {
+        drawH = maxH;
+        drawW = maxH * imgAspect;
+      }
+
+      // Center the image inside the card box frame
+      const offsetX = posX + 2 + ((maxW - drawW) / 2);
+      const offsetY = posY + 2 + ((maxH - drawH) / 2);
+
+      try {
+        doc.addImage(imgObj.dataUrl, "JPEG", offsetX, offsetY, drawW, drawH);
+      } catch (e) {
+        try {
+          doc.addImage(imgObj.dataUrl, "PNG", offsetX, offsetY, drawW, drawH);
+        } catch (err2) {}
+      }
+
+
+    }
+  }
+
+  // ── STAMP HEADERS & FOOTERS ON ALL PAGES ──
+  const totalPages = doc.internal.getNumberOfPages();
+  for (let p = 1; p <= totalPages; p++) {
+    doc.setPage(p);
+    addPDFHeaderAndFooter(p, totalPages);
+  }
+
+  doc.save("RACEON_Custom_Suit_Specification.pdf");
+  statusEl.textContent = "PDF generated and downloaded successfully!";
+});
+</script>
+
+  <script src="../js/main.js"></script>
+
+  <script>
+    /* Lock header logo to the dark outline version on this light-background page. */
+    (function () {
+      var logo = document.getElementById('headerLogo');
+      function lockDarkLogo () {
+        if (logo) logo.src = '../assets/outline_logo.png';
+      }
+      lockDarkLogo();
+      window.addEventListener('scroll', lockDarkLogo, { passive: true });
+      document.addEventListener('DOMContentLoaded', lockDarkLogo);
+    })();
+  </script>
+
+  <!-- ════ SITE CREDIT (static, not admin-editable) ════ -->
+  <div class="site-credit">
+    Made by <a href="https://qasimalideveloperportfolio.netlify.app" target="_blank" rel="noopener noreferrer">Qasim Ali</a>
+  </div>
+
+</body>
+</html>

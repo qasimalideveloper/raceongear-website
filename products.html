@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Inter: referenced by --font-body. Without this the page silently
+       falls back to system-ui and looks different from the rest of the site. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <title>RACEON, Leather Suits & Product Catalog</title>
+  <meta name="description" content="Explore RaceOn's made-to-measure 1-piece and 2-piece motorcycle racing leather suits. CE Level 2 armor, shipped worldwide.">
+
+  <!-- ══ SEO ══ -->
+  <meta name="keywords" content="custom motorcycle racing suit, leather racing suit, made to measure motorcycle suit, 1-piece racing suit, 2-piece racing suit, kangaroo leather suit, CE Level 2 armor, track day suit, RaceOn, RaceOn Gear">
+  <meta name="author" content="RaceOn Gear">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#B3121B">
+  <link rel="canonical" href="https://raceongear.com/products.html">
+
+  <!-- ══ Open Graph / Facebook / WhatsApp ══ -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://raceongear.com/products.html">
+  <meta property="og:title" content="RACEON, Leather Suits & Product Catalog">
+  <meta property="og:description" content="Browse our 1-piece circuit suits and 2-piece track & street suits, every one built to your measurements.">
+  <meta property="og:image" content="https://raceongear.com/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="RACEON">
+  <meta property="og:locale" content="en_US">
+
+  <!-- ══ Twitter / X ══ -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RACEON, Leather Suits & Product Catalog">
+  <meta name="twitter:description" content="Browse our 1-piece circuit suits and 2-piece track & street suits, every one built to your measurements.">
+  <meta name="twitter:image" content="https://raceongear.com/assets/og-preview.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <!-- Shared CMS network layer. Must load before any other script:
+       it de-duplicates backend requests and holds the first paint until
+       managed copy is applied. -->
+  <script src="js/cms-store.js"></script>
+  <style>
+    /* Products Page Custom Styles */
+    .products-hero {
+      position: relative;
+      padding: 10rem 0 5rem;
+      background: radial-gradient(circle at 80% 20%, #1a1a1a 0%, #0d0d0d 60%, #050505 100%);
+      /* If an admin sets a hero image, it is applied as an inline background-image
+         and these keep it framed correctly over the fallback gradient. */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #FAFAFA;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    /* Darkening scrim so hero text stays readable on any uploaded photo */
+    .products-hero > .container { position: relative; z-index: 2; }
+    .products-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .products-hero.has-bg-image::after { opacity: 1; }
+    .products-hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(179,18,27,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Back to Home Button */
+    .products-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: rgba(250, 250, 250, 0.9);
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+    .products-back-btn:hover {
+      background: var(--red-oxblood);
+      color: #FFFFFF;
+      border-color: var(--red-oxblood);
+      transform: translateX(-4px);
+      box-shadow: 0 4px 16px rgba(179, 18, 27, 0.35);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 3rem 0 4rem;
+    }
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.7rem 1.6rem;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.12);
+      background: var(--bg-white);
+      color: var(--gray-dark);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .filter-btn:hover {
+      border-color: var(--ink-dark);
+      color: var(--ink-dark);
+    }
+    .filter-btn.active {
+      background: var(--red-oxblood);
+      color: #FAFAFA;
+      border-color: var(--red-oxblood);
+      box-shadow: 0 4px 16px rgba(179,18,27,0.3);
+    }
+
+    /* Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 6rem;
+    }
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Mobile responsive ─────────────────────────────── */
+    @media (max-width: 900px) {
+      .products-hero { padding: 7rem 0 3.5rem; }
+      .filter-bar { gap: 0.5rem; margin: 2rem 0 2.5rem; }
+      .filter-btn { font-size: 0.78rem; padding: 0.6rem 1.1rem; min-height: 44px; }
+    }
+
+    @media (max-width: 680px) {
+      .products-grid { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3.5rem; }
+      .products-hero { padding: 6rem 0 3rem; }
+      .product-card__img-wrap { height: 260px; }
+      .product-card__body { padding: 1.35rem 1.15rem; }
+      .product-card__header { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+      .product-card__title { font-size: 1.15rem; }
+      .product-card__actions { flex-direction: column; }
+      .product-card__btn { width: 100%; min-height: 46px; display: flex; align-items: center; justify-content: center; }
+
+      /* Filter bar scrolls sideways instead of wrapping into a tall stack */
+      .filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.5rem;
+        scrollbar-width: none;
+      }
+      .filter-bar::-webkit-scrollbar { display: none; }
+      .filter-btn { flex: 0 0 auto; }
+
+      .empty-state { padding: 2.5rem 1.25rem; }
+      .empty-state__actions { flex-direction: column; }
+      .empty-state__btn { width: 100%; min-height: 46px; }
+    }
+
+    @media (max-width: 400px) {
+      .product-card__img-wrap { height: 220px; }
+      .products-back-btn { font-size: 0.78rem; padding: 0.5rem 0.9rem; }
+    }
+
+
+    /* Product Card */
+    .product-card {
+      background: var(--bg-white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.09);
+      border-color: rgba(0,0,0,0.18);
+    }
+
+    .product-card__img-wrap {
+      position: relative;
+      height: 320px;
+      background: #0d0d0d;
+      overflow: hidden;
+    }
+    .product-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease);
+    }
+    .product-card:hover .product-card__img {
+      transform: scale(1.06);
+    }
+
+    .product-card__badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 3px;
+      background: var(--red-oxblood);
+      color: #FAFAFA;
+      z-index: 2;
+    }
+
+    .product-card__body {
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-card__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .product-card__title {
+      font-family: var(--font-body);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.2;
+    }
+
+    .product-card__price {
+      font-family: var(--font-body);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--red-oxblood);
+      white-space: nowrap;
+    }
+
+    .product-card__type {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-muted);
+      margin-bottom: 1rem;
+    }
+
+    .product-card__specs {
+      list-style: none;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex: 1;
+    }
+    .product-card__spec-item {
+      font-size: 0.85rem;
+      color: var(--gray-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .product-card__spec-item::before {
+      content: '✓';
+      color: var(--red-oxblood);
+      font-weight: 800;
+    }
+
+    .product-card__actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: auto;
+    }
+    .product-card__btn {
+      flex: 1;
+      text-align: center;
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .product-card__btn--primary {
+      background: var(--red-oxblood);
+      color: #FAFAFA;
+      border: 1px solid var(--red-oxblood);
+    }
+    .product-card__btn--primary:hover {
+      background: var(--red-oxblood-hover);
+    }
+    .product-card__btn--secondary {
+      background: transparent;
+      color: var(--ink-dark);
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+    .product-card__btn--secondary:hover {
+      border-color: var(--ink-dark);
+      background: rgba(0,0,0,0.03);
+    }
+
+    /* ── Empty Category State ── */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 4.5rem 1.5rem 5.5rem;
+      margin-bottom: 6rem;
+      border: 1px dashed rgba(0,0,0,0.14);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fbfaf8 0%, #ffffff 100%);
+    }
+    .empty-state.visible { display: block; }
+    .empty-state__icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid rgba(179,18,27,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+    .empty-state__icon svg { display: block; }
+    .empty-state__title {
+      font-family: var(--font-body);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.6rem;
+    }
+    .empty-state__text {
+      font-size: 0.94rem;
+      color: var(--gray-muted);
+      line-height: 1.7;
+      max-width: 430px;
+      margin: 0 auto 2rem;
+    }
+    .empty-state__actions {
+      display: flex;
+      gap: 0.85rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .empty-state__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.6rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .empty-state__btn--primary {
+      background: var(--red-oxblood);
+      color: #FAFAFA;
+      border: 1px solid var(--red-oxblood);
+    }
+    .empty-state__btn--primary:hover { background: var(--red-oxblood-hover); }
+    .empty-state__btn--ghost {
+      background: transparent;
+      color: var(--ink-dark);
+      border: 1px solid rgba(0,0,0,0.22);
+    }
+    .empty-state__btn--ghost:hover {
+      border-color: var(--ink-dark);
+      background: rgba(0,0,0,0.03);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════ PREMIUM CUSTOM CURSOR ════ -->
+  <img src="assets/logo_with_not_background.png" alt="" class="cursor__logo" id="cursorLogo" aria-hidden="true">
+  <div class="cursor__dot" id="cursorDot"></div>
+
+  <!-- ════ HEADER ════ -->
+  <header class="header" id="header">
+    <div class="container header__container">
+      <a href="index.html" class="header__brand" aria-label="RaceOn Homepage">
+        <img src="assets/logo_with_not_background.png" alt="RaceOn" class="header__logo" id="headerLogo">
+        <span class="header__title">RACE<span class="header__title-accent">ON</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="header__nav-list">
+          <li><a href="products.html" class="header__nav-link active">Products</a></li>
+          <li><a href="body_measurement/body_measurement.html" class="header__nav-link">Body Measurement</a></li>
+          <li><a href="index.html#customizer" class="header__nav-link">Custom Design</a></li>
+          <li><a href="about.html"      class="header__nav-link">About Us</a></li>
+          <li><a href="contact.html" class="header__nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://wa.me/923398011139?text=Hi%20RaceOn%2C%20I%27m%20interested%20in%20a%20custom%20suit%20inquiry." class="header__cta" target="_blank" rel="noopener noreferrer">Contact Us</a>
+
+      <button class="header__mobile-toggle" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ════ HERO BANNER ════ -->
+  <section class="products-hero" data-cms-key="prod_hero_img" data-cms-type="image">
+    <div class="container">
+      <div style="display: flex; justify-content: flex-start; margin-bottom: 1.5rem;">
+        <a href="index.html" class="products-back-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span data-cms-key="prod_hero_back">Back to Home</span>
+        </a>
+      </div>
+      <p class="intro__kicker" style="justify-content:center; color:var(--red-oxblood); margin-bottom:1rem;" data-cms-key="prod_hero_kicker">Made-To-Measure Collection</p>
+      <h1 class="heading-xl" style="color:#FAFAFA; margin-bottom:1rem;" data-cms-key="prod_hero_title">RaceOn Leather Suits</h1>
+      <p class="body-copy" style="margin:0 auto; text-align:center; color:rgba(250,250,250,0.7); max-width:620px;" data-cms-key="prod_hero_desc">
+        Custom leather racing suits made just for you. CE Level 2 Betac® armor, ergonomic accordion expansion zones, and 36-point precision fitting.
+      </p>
+    </div>
+  </section>
+
+  <!-- ════ MAIN CATALOG SECTION ════ -->
+  <section class="section section--white">
+    <div class="container">
+
+      <!-- Filter Buttons (rendered dynamically from /api/categories) -->
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All Suits</button>
+      </div>
+
+      <!-- Products Grid (populated dynamically by JS from the backend) -->
+      <div class="products-grid" id="products-grid"></div>
+
+      <!-- Shown when the active category has no products -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-state__icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B3121B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
+          </svg>
+        </div>
+        <h3 class="empty-state__title" id="emptyStateTitle">No suits in this category yet</h3>
+        <p class="empty-state__text" id="emptyStateText">
+          We're still building out this line. Browse the full catalog, or talk to us about a made-to-measure build.
+        </p>
+        <div class="empty-state__actions">
+          <button class="empty-state__btn empty-state__btn--primary" id="emptyStateViewAll">View All Suits</button>
+          <a href="https://wa.me/923398011139?text=Hi%20RaceOn%2C%20I%27m%20interested%20in%20a%20custom%20suit%20inquiry." class="empty-state__btn empty-state__btn--ghost" target="_blank" rel="noopener noreferrer">Request a Custom Suit</a>
+        </div>
+      </div>
+
+      <!-- Shown when the catalog backend cannot be reached. Deliberately does
+           NOT fall back to placeholder products, we never advertise suits or
+           prices that may not exist. -->
+      <div class="empty-state" id="connErrorState">
+        <div class="empty-state__icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B3121B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          </svg>
+        </div>
+        <h3 class="empty-state__title">Can't load the catalog right now</h3>
+        <p class="empty-state__text">
+          We couldn't reach our servers to fetch the current suit range. This is usually temporary, please try again in a moment, or message us directly and we'll walk you through the options.
+        </p>
+        <div class="empty-state__actions">
+          <button class="empty-state__btn empty-state__btn--primary" id="connErrorRetry">Try Again</button>
+          <a href="https://wa.me/923398011139?text=Hi%20RaceOn%2C%20I%27m%20interested%20in%20a%20custom%20suit%20inquiry." class="empty-state__btn empty-state__btn--ghost" target="_blank" rel="noopener noreferrer">Message Us</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════ FOOTER ════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <div class="footer__brand-title">RACEON</div>
+          <p class="footer__brand-desc">Custom-made motorcycle racing leather suits for riders who want a perfect fit. CE-certified protection, shipped worldwide.</p>
+        </div>
+        <div>
+          <div class="footer__col-title">Navigation</div>
+          <ul class="footer__links">
+            <li><a href="index.html#about" class="footer__link">About RaceOn</a></li>
+            <li><a href="products.html" class="footer__link">Product Catalog</a></li>
+            <li><a href="body_measurement/body_measurement.html" class="footer__link">Body Measurement</a></li>
+            <li><a href="https://wa.me/923398011139?text=Hi%20RaceOn%2C%20I%27m%20interested%20in%20a%20custom%20suit%20inquiry." class="footer__link" target="_blank" rel="noopener noreferrer">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Suit Options</div>
+          <ul class="footer__links">
+            <li><a href="products.html?category=1-piece" class="footer__link">1-Piece Racing Suits</a></li>
+            <li><a href="products.html?category=2-piece" class="footer__link">2-Piece Racing Suits</a></li>
+            <li><a href="products.html?category=custom" class="footer__link">Custom Livery</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <a href="mailto:raceongear@gmail.com" class="footer__contact-val footer__link"><svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m2.5 7.5 8.4 5.2a2 2 0 0 0 2.2 0l8.4-5.2"/></svg>raceongear@gmail.com</a>
+          <a href="tel:+923398011139" class="footer__contact-val footer__link"><svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+92 339 8011139</a>
+          <a href="https://wa.me/923398011139?text=Hi%20RaceOn%2C%20I%27m%20interested%20in%20a%20custom%20suit%20inquiry." class="footer__contact-val footer__link" target="_blank" rel="noopener noreferrer"><svg class="footer__contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.25 8.24z"/><path d="M16.9 14.24c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.18-1.34-.8-.72-1.35-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.44-.46-.61-.47h-.52c-.18 0-.48.07-.72.34-.25.27-.95.93-.95 2.26s.97 2.62 1.11 2.8c.14.18 1.91 2.92 4.63 4.09.65.28 1.15.45 1.54.58.65.2 1.24.18 1.7.11.52-.08 1.6-.65 1.83-1.29.23-.63.23-1.17.16-1.29-.07-.11-.25-.18-.52-.32z"/></svg>+92 339 8011139</a>
+          <a href="https://www.instagram.com/raceongear/" class="footer__contact-val footer__link" target="_blank" rel="noopener noreferrer"><svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg><span data-cms-key="contact_ig_handle">@raceongear</span></a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__copy">&copy; 2026 RaceOn Gear. All rights reserved.</div>
+      </div>
+
+      <div class="footer__credit">
+        Made by <a href="https://qasimalideveloperportfolio.netlify.app" target="_blank" rel="noopener noreferrer">Qasim Ali</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+  /* ============================================================
+     RACEON PUBLIC PRODUCT CATALOG
+     Single source of truth: Flask backend (/api/products).
+
+     There is deliberately NO placeholder catalog here. Showing
+     invented products when the backend is unreachable means
+     advertising suits and prices that may not exist so an
+     unreachable backend renders an explicit connection error,
+     and an empty backend result renders as a genuine empty state.
+
+     All requests go through RaceOnStore, which shares a single
+     response per endpoint across scripts and page views.
+  ============================================================ */
+  (function () {
+    const Store = window.RaceOnStore;
+
+    function formatPrice(val) {
+      if (!val) return '';
+      val = String(val).trim();
+      if (!val) return '';
+      if (val.startsWith('$')) return val;
+      const cleaned = val.replace(/,/g, '');
+      const num = parseFloat(cleaned);
+      if (!isNaN(num) && /^\d+(\.\d+)?$/.test(cleaned)) {
+        return '$' + num.toLocaleString('en-US');
+      }
+      return '$' + val;
+    }
+
+    /* Uploaded product photos come back root-relative ("/uploads/x.jpg") and
+       must be resolved against the backend host; bundled assets stay local. */
+    function resolveImg(url) {
+      if (!url) return 'assets/suit.png';
+      url = String(url).replace(/^\.\.\//, '');
+      if (url.charAt(0) === '/') return Store.API_BASE + url;
+      return url;
+    }
+
+    /* Normalise a raw backend row (title/image_url/specs-string) into the card shape (name/img/specs-array) */
+    function normProduct(p) {
+      return {
+        id: p.id,
+        name: p.title || p.name || 'RaceOn Suit',
+        price: p.price || '',
+        badge: p.badge || '',
+        category: p.category || '1-piece',
+        type: p.description || p.type || '',
+        img: resolveImg(p.image_url || p.img),
+        specs: Array.isArray(p.specs) ? p.specs : (p.specs || '').split('|').map(s => s.trim()).filter(Boolean)
+      };
+    }
+
+    let currentProducts = [];
+    let currentFilter = 'all';
+    let currentCategories = [];
+
+    /* Exact token match, not substring, a product tagged "1-piece custom" belongs to
+       both "1-piece" and "custom", but a category slug like "rain" must NOT swallow
+       products in "rain-suits" the way a naive .includes() would. */
+    function matchesCategory(productCategory, filterCat) {
+      if (filterCat === 'all') return true;
+      return String(productCategory || '').trim().split(/\s+/).includes(filterCat);
+    }
+
+    /* Show a friendly placeholder instead of a blank page when a category is empty */
+    function renderEmptyState(filterCat, visibleCount) {
+      const emptyEl = document.getElementById('emptyState');
+      const grid = document.getElementById('products-grid');
+      if (!emptyEl) return;
+
+      if (visibleCount > 0) {
+        emptyEl.classList.remove('visible');
+        if (grid) grid.style.display = '';
+        return;
+      }
+
+      const titleEl = document.getElementById('emptyStateTitle');
+      const textEl = document.getElementById('emptyStateText');
+      const viewAllBtn = document.getElementById('emptyStateViewAll');
+      const cat = currentCategories.find(c => c.slug === filterCat);
+      const catLabel = cat ? cat.label : null;
+
+      if (currentProducts.length === 0) {
+        // The whole catalog is empty, not just this category.
+        titleEl.textContent = 'Catalog coming soon';
+        textEl.textContent = "Our made-to-measure suit range is being finalised. Get in touch and we'll walk you through the options and current lead times.";
+        viewAllBtn.style.display = 'none';
+      } else if (filterCat === 'all') {
+        titleEl.textContent = 'No suits to show';
+        textEl.textContent = "There aren't any products in the catalog right now. Contact us for current availability and custom builds.";
+        viewAllBtn.style.display = 'none';
+      } else {
+        titleEl.textContent = catLabel ? `No ${catLabel} yet` : 'No suits in this category yet';
+        textEl.textContent = catLabel
+          ? `We're still building out our ${catLabel} line. Browse the full catalog, or talk to us about a made-to-measure build in this style.`
+          : "We're still building out this line. Browse the full catalog, or talk to us about a made-to-measure build.";
+        viewAllBtn.style.display = '';
+      }
+
+      emptyEl.classList.add('visible');
+      // Collapse the grid so its CSS gap/margin doesn't leave a hole above the message
+      if (grid) grid.style.display = 'none';
+    }
+
+    function renderGrid(filterCat) {
+      filterCat = filterCat || 'all';
+      currentFilter = filterCat;
+      const grid = document.getElementById('products-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      let visibleCount = 0;
+
+      currentProducts.forEach(p => {
+        const show = matchesCategory(p.category, filterCat);
+        if (show) visibleCount++;
+        const specsHTML = (p.specs || []).map(s => `<li class="product-card__spec-item">${s}</li>`).join('');
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.dataset.category = p.category || '';
+        card.style.display = show ? 'flex' : 'none';
+        const imgPath = p.img || 'assets/suit.png';
+        // loading="lazy" matters here: product photos live on the backend, so an
+        // eagerly-loaded grid would fire one request per card on every page view.
+        card.innerHTML = `
+          <div class="product-card__img-wrap">
+            <span class="product-card__badge">${p.badge || ''}</span>
+            <img src="${imgPath}" alt="${p.name}" class="product-card__img" style="object-fit:cover;" loading="lazy" decoding="async">
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__header">
+              <h3 class="product-card__title">${p.name}</h3>
+              <span class="product-card__price">${formatPrice(p.price) || ''}</span>
+            </div>
+            <div class="product-card__type">${p.type || ''}</div>
+            <ul class="product-card__specs">${specsHTML}</ul>
+            <div class="product-card__actions">
+              <a href="body_measurement/body_measurement.html" class="product-card__btn product-card__btn--primary">Order Fit</a>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+
+      renderEmptyState(filterCat, visibleCount);
+
+    }
+
+    /* "View All Suits" inside the empty state jumps back to the unfiltered catalog */
+    document.getElementById('emptyStateViewAll').addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      renderGrid('all');
+    });
+
+    /* Filter buttons re-render from the already-fetched list, never re-read stale cache */
+    function bindFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderGrid(btn.dataset.filter);
+        });
+      });
+    }
+
+    function renderCategoryBar(categories) {
+      const catParam = new URLSearchParams(window.location.search).get('category');
+      currentCategories = categories;
+
+      const bar = document.getElementById('filterBar');
+      const allBtn = bar.querySelector('[data-filter="all"]');
+      bar.innerHTML = '';
+      bar.appendChild(allBtn);
+      categories.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.dataset.filter = c.slug;
+        btn.textContent = c.label;
+        bar.appendChild(btn);
+      });
+      bindFilterButtons();
+
+      if (catParam) {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.filter === catParam);
+        });
+      }
+    }
+
+    /* Connection failure is shown honestly rather than papered over with
+       invented products. The retry re-requests from the backend directly
+       (bypassing the cache) instead of polling on a timer, a down backend
+       must never be hammered by every open tab. */
+    function showConnectionError() {
+      const grid = document.getElementById('products-grid');
+      const emptyEl = document.getElementById('emptyState');
+      const errEl = document.getElementById('connErrorState');
+      const bar = document.getElementById('filterBar');
+
+      // Clear, don't just hide: a previously rendered card must not survive in
+      // the DOM where a later render could reveal withdrawn products.
+      if (grid) { grid.innerHTML = ''; grid.style.display = 'none'; }
+      currentProducts = [];
+      if (emptyEl) emptyEl.classList.remove('visible');
+      if (bar) bar.style.display = 'none';
+      if (errEl) errEl.classList.add('visible');
+    }
+
+    function hideConnectionError() {
+      const errEl = document.getElementById('connErrorState');
+      const bar = document.getElementById('filterBar');
+      if (errEl) errEl.classList.remove('visible');
+      if (bar) bar.style.display = '';
+    }
+
+    /* Categories and products are requested together, they're independent, so
+       serialising them just doubled time-to-render. */
+    async function loadCatalog(fresh) {
+      const catParam = new URLSearchParams(window.location.search).get('category');
+      const opts = fresh ? { fresh: true } : undefined;
+
+      try {
+        const [categories, products] = await Promise.all([
+          Store.categories(opts),
+          Store.products(opts)
+        ]);
+
+        if (!Array.isArray(products)) throw new Error('bad payload');
+
+        hideConnectionError();
+        renderCategoryBar(Array.isArray(categories) ? categories : []);
+        // An empty array is a real state (backend has zero products), it
+        // renders as the empty state, not as an error.
+        currentProducts = products.map(normProduct);
+        renderGrid(catParam || 'all');
+      } catch (err) {
+        console.warn('Catalog unavailable:', err && err.message);
+        showConnectionError();
+      }
+    }
+
+    document.getElementById('connErrorRetry').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      btn.textContent = 'Reconnecting…';
+      loadCatalog(true).finally(() => {
+        btn.disabled = false;
+        btn.textContent = 'Try Again';
+      });
+    });
+
+    loadCatalog();
+
+  })();
+  </script>
+  <script src="js/cms-client.js"></script>
+
+</body>
+</html>
